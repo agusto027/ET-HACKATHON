@@ -74,6 +74,11 @@ You can either:
 - For best results, use documents with clear procedural or regulatory language.
 - If you deploy this project, set the API key through your hosting platform's secret manager.
 
+##Team Name: NexERA
+Shivansh kaushik
+Sameer sahu
+Anupam Dwivedi
+
 ## License
 
 No license file is currently included in this repository.
