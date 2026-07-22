@@ -78,9 +78,7 @@ You can either:
   - **Shivansh kaushik**
   - **Sameer Sahu**
   - **Anupam Dwivedi**
-Shivansh kaushik
-Sameer sahu
-Anupam Dwivedi
+
 
 ## License
 
