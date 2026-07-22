@@ -1,0 +1,126 @@
+streamlit>=1.35.0
+google-generativeai>=0.8.0
+PyPDF2>=3.0.0
+python-docx>=1.1.0
+openai>=1.40.0
+
+# # ⚙️ IndustrialMind AI
+# ### Unified Asset & Operations Knowledge Intelligence Platform
+# *ET AI Hackathon 2026 — Problem Statement 8*
+
+# ---
+
+# ## What This Does
+
+# IndustrialMind AI is a RAG-powered knowledge intelligence platform for heavy industry. It lets maintenance engineers, safety officers, and plant operators query all their industrial documents — maintenance SOPs, safety manuals, equipment docs, regulatory standards — in plain English and get cited, accurate answers instantly.
+
+# **Three core features:**
+# 1. **Knowledge Copilot** — Chat with your document library. Ask anything, get answers with source citations.
+# 2. **Compliance Checker** — Auto-audit documents against Factory Act, OISD, PESO regulations.
+# 3. **Knowledge Graph** — Visualise relationships between equipment, procedures, hazards, and people.
+
+# ---
+
+# ## Setup (5 minutes)
+
+# ### Step 1: Install Python dependencies
+# ```bash
+# cd industrial-knowledge-ai
+# pip install -r requirements.txt
+# ```
+
+# ### Step 2: Run the app
+# ```bash
+# streamlit run app.py
+# ```
+
+# ### Step 3: Open your browser
+# Go to: `http://localhost:8501`
+
+# ### Step 4: Add your OpenAI API key
+# Paste your `sk-...` key in the sidebar.
+
+# ### Step 5: Try it
+# Click **⚡ Load Samples** to load 5 built-in industrial documents and start asking questions.
+
+# ---
+
+# ## Deploy Online (Free) via Streamlit Cloud
+
+# 1. Push this folder to a GitHub repository
+# 2. Go to [share.streamlit.io](https://share.streamlit.io)
+# 3. Connect your GitHub account
+# 4. Select this repo and `app.py` as the main file
+# 5. Add your OpenAI API key as a Secret: `OPENAI_API_KEY`
+# 6. Click Deploy — you get a public URL in ~2 minutes
+
+# ---
+
+# ## Sample Questions to Demo
+
+# **Maintenance:**
+# - "What is the maintenance schedule for the centrifugal pump P-101?"
+# - "What are the bearing specifications for pump P-101?"
+# - "When should mechanical seals be replaced?"
+
+# **Safety:**
+# - "What PPE is required for confined space entry?"
+# - "What are the lockout/tagout steps for electrical equipment?"
+# - "What is the emergency procedure if a worker becomes unresponsive in a confined space?"
+
+# **Regulatory:**
+# - "What does Section 36 of the Factory Act require?"
+# - "What are the boiler inspection requirements under IBR?"
+# - "What are the gas testing limits before hot work?"
+
+# **Cross-document:**
+# - "What permits are required before working on pump P-101?"
+# - "List all safety procedures that involve gas testing"
+
+# ---
+
+# ## Architecture
+
+# ```
+# User Query
+#     │
+#     ▼
+# OpenAI Embeddings (text-embedding-3-small)
+#     │
+#     ▼
+# Cosine Similarity Search over Vector Store
+#     │
+#     ▼
+# Top-5 Relevant Chunks Retrieved
+#     │
+#     ▼
+# GPT-4o-mini with RAG Context
+#     │
+#     ▼
+# Cited Answer / Compliance Report / Knowledge Graph
+# ```
+
+# **Tech Stack:**
+# - Frontend: Streamlit
+# - AI: OpenAI GPT-4o-mini + text-embedding-3-small
+# - Vector Store: In-memory (no external DB needed for demo)
+# - Document parsing: PyPDF2, python-docx
+
+# ---
+
+# ## Project Structure
+
+# ```
+# industrial-knowledge-ai/
+# ├── app.py                    # Main Streamlit app
+# ├── requirements.txt
+# ├── README.md
+# └── utils/
+#     ├── document_processor.py # PDF/DOCX parsing + vector store
+#     ├── ai_engine.py          # RAG Q&A, compliance, knowledge graph
+#     └── sample_loader.py      # 5 built-in industrial documents
+# ```
+
+# ---
+
+# *Built for ET AI Hackathon 2026*
